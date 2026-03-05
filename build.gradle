@@ -1,0 +1,37 @@
+plugins {
+    id 'groovy'
+    id 'org.springframework.boot' version '4.0.3'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('org.springframework.boot:spring-boot-dependencies:4.0.3')
+    implementation platform('org.springframework.ai:spring-ai-bom:1.1.2')
+
+    implementation 'de.sstoehr:har-reader:2.2.1'
+    implementation 'org.slf4j:slf4j-api:2.0.16'
+    implementation 'org.apache.groovy:groovy:5.0.0'
+    implementation 'org.springframework.ai:spring-ai-starter-mcp-server'
+    implementation 'org.springframework:spring-web'
+    implementation 'commons-io:commons-io:2.18.0'
+    implementation 'org.apache.commons:commons-lang3'
+    implementation 'org.apache.commons:commons-text:1.12.0'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+springBoot {
+    mainClass = 'com.mbr.harreader.mcp.McpServerApp'
+}
